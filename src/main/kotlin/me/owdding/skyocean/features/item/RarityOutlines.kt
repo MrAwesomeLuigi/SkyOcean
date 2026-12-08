@@ -61,7 +61,7 @@ object RarityOutlines {
         modifiedRarity?.let { output.setData(RARITY, it) }
 
         if (RarityOutlinesConfig.baseRarityGlint && baseRarity != modifiedRarity) {
-            modifiedRarity?.let { output.setData(BASE_RARITY, it) }
+            baseRarity?.let { output.setData(BASE_RARITY, it) }
         }
     }
 
@@ -96,28 +96,19 @@ object RarityOutlines {
     val BASE_RARITY: RenderStateDataKey<Int> = RenderStateDataKey.create { id("base_rarity").toString() }
 
     object Buffer {
-        /*
 
-        float AtlasDimensions;
-        float SlotSize;
-        float SampleAmount;
-        float SampleDistance;
-        float AlphaCutoff;
-        int GuiScale;
-
-         */
         const val NAME = "SkyoceanRarityUniform"
 
         @JvmStatic
         private val UBO_SIZE = Std140SizeCalculator()
-            .putFloat()
-            .putFloat()
-            .putFloat()
-            .putFloat()
-            .putFloat()
-            .putFloat()
-            .putInt()
-            .putInt()
+            .putFloat()   // width.toFloat()
+            .putFloat()   // slotSize.toFloat()
+            .putFloat()   // RarityOutlinesConfig.sampleAmount
+            .putFloat()   // RarityOutlinesConfig.sampleDistance
+            .putFloat()   // RarityOutlinesConfig.alphaCutoff
+            .putFloat()   // RarityOutlinesConfig.outlineAlpha
+            .putInt()     // 0 = Square, 1 = Circle
+            .putInt()     // Selected gui scale
             .get()
 
         private var buffer: GpuBuffer? = null
